@@ -67,7 +67,7 @@ def describe(room):
     info = ROOMS[room]
     print(f"Вы находитесь в: {info['name']} ({room})")
     print(info["description"])
-    exits = ", ".join(info["exits"]) if info["exits"] else "выходов нет"
+    exits = ", ".join([r for r in rooms if r!=room and r!="secret"])
     print(f"Доступные переходы: {exits}")
 
 
@@ -97,11 +97,3 @@ def random_event(room):
         return "Вы нашли подсказку, нацарапанную на стене: «Три части — один путь»."
 
     return None
-
-
-def parts_labels(parts):
-    return [f"часть: {p}" for p in parts]
-
-
-def long_rooms(rooms):
-    return [r for r in rooms if len(r) > 5]
